@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b10;
+  --color-panel: #121219;
+  --color-raised: #1a1923;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-fg: #f2f0f7;
+  --color-muted: #aaa7b9;
+  --color-violet: #a78bff;
+  --color-violet-deep: #6d4ae0;
+  --color-sky: #7fb2ff;
+  --color-danger: #ff9b9b;
+  --color-success: #8fe3b4;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility section-space {
+  padding-block: clamp(5.5rem, 11vw, 10rem);
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+/* Hero entrance is CSS only, so the headline paints without waiting for JS. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@utility rise {
+  animation: rise 0.9s var(--ease-out-soft) backwards;
+  animation-delay: calc(var(--step, 0) * 80ms);
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(-6%, 5%, 0) scale(1.12);
+  }
+}
+
+@keyframes voice {
+  from {
+    transform: scaleY(0.3);
+  }
+}
+
+@utility voice-bar {
+  transform-origin: center;
+  animation: voice 1.1s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -170ms);
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* A soft light that follows the pointer. Coordinates come from <Spotlight>. */
+@utility spotlight {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(26rem circle at var(--x, 50%) var(--y, 0%), rgb(167 139 255 / 0.13), transparent 70%);
+  }
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
