@@ -20,7 +20,7 @@ type Status = "idle" | "sending" | "sent" | "not_configured" | "rate_limited" | 
 const failureText: Record<"not_configured" | "rate_limited" | "failed", string> = {
   not_configured: "Your message was not sent, because this form isn't connected to an inbox yet.",
   rate_limited: "Your message was not sent. There have been several attempts from your network, so try again in ten minutes.",
-  failed: "Your message was not sent. Check your connection and try again.",
+  failed: "Your message was not sent. Try again in a moment, or use the link below.",
 };
 
 const inputClass =

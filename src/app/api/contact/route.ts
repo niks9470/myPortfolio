@@ -40,8 +40,8 @@ export async function POST(request: Request) {
   // Hidden field that people never see. Anything filling it in is a bot.
   if ((body as Record<string, unknown>).website) return reply({ ok: false, code: "failed" }, 400);
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const to = process.env.CONTACT_TO_EMAIL?.trim();
   if (!apiKey || !to) return reply({ ok: false, code: "not_configured" }, 503);
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -61,7 +61,8 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
-      console.error("Resend rejected the message", response.status);
+      const problem = (await response.json().catch(() => null)) as { name?: string } | null;
+      console.error("Resend rejected the message", response.status, problem?.name ?? "unknown");
       return reply({ ok: false, code: "failed" }, 502);
     }
     return reply({ ok: true }, 200);
